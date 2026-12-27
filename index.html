@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>AutoDZ</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 3rem auto; padding: 0 1.5rem; line-height: 1.6; text-align: center; }
+  section { margin-top: 2rem; }
+  .failed, body.error .ok { display: none; }
+  body.error .failed { display: block; }
+</style>
+</head>
+<body>
+<h1>AutoDZ</h1>
+
+<section lang="ar" dir="rtl">
+  <p class="ok">تم تأكيد بريدك الإلكتروني. ارجع إلى التطبيق وسجّل الدخول.</p>
+  <p class="failed">هذا الرابط غير صالح أو انتهت صلاحيته. حاول تسجيل الدخول في التطبيق.</p>
+</section>
+<section lang="fr">
+  <p class="ok">Votre adresse e-mail est confirmée. Revenez dans l’application et connectez-vous.</p>
+  <p class="failed">Ce lien n’est pas valide ou a expiré. Essayez de vous connecter dans l’application.</p>
+</section>
+<section lang="en">
+  <p class="ok">Your email is confirmed. Return to the app and log in.</p>
+  <p class="failed">This link is invalid or has expired. Try logging in from the app.</p>
+</section>
+
+<script>
+  // Supabase reports a failure in the address. Success carries sign-in tokens,
+  // which this page has no use for, so they are removed from the address bar.
+  if (/(^|[#?&])error(_code)?=/.test(location.hash + location.search)) document.body.className = 'error';
+  history.replaceState(null, '', location.pathname);
+</script>
+</body>
+</html>
